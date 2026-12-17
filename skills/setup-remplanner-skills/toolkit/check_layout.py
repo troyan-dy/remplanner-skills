@@ -44,6 +44,7 @@ import re
 import sys
 
 import ergonomics as E
+import rp_cli
 import rp_lib
 from rp_lib import KITCHEN
 
@@ -1109,10 +1110,11 @@ def check(path):
 
 
 if __name__ == "__main__":
+    rp_cli.utf8_output()
     args = sys.argv[1:]
     verbose, waivers = "-v" in args, "-w" in args
     rc = 0
-    for f in [a for a in args if a not in ("-v", "-w")]:
+    for f in rp_cli.plan_paths(a for a in args if a not in ("-v", "-w")):
         v = check(f)
         print(E.report(f, v, verbose, waivers))
         rc |= not v["ok"]

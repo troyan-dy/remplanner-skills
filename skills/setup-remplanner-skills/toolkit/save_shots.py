@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""save_shots.py screenshots/run-NN_<name>.png… — копирует последние N снимков, сохранённых расширением Claude in Chrome
-(zoom с save_to_disk), в DEST по порядку съёмки: первый снимок → первый DEST.
-Порядок DEST = порядок планов в пакете браузера. Печатает размер каждого снимка для сверки."""
+"""Копирует PNG из указанного файла. Без --source берёт последние N снимков
+Claude in Chrome (zoom с save_to_disk) по порядку съёмки."""
 
+import argparse
 import glob
 import os
 import shutil
@@ -10,12 +10,14 @@ import struct
 import sys
 import tempfile
 
+import rp_cli
+
 
 def png_size(path):
     """Ширина и высота из заголовка PNG (чанк IHDR сразу после сигнатуры)."""
     with open(path, "rb") as f:
         head = f.read(24)
-    if head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
+    if len(head) < 24 or head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
         return None
     return struct.unpack(">II", head[16:24])
 
@@ -30,18 +32,29 @@ def temp_dirs():
     return dirs
 
 
-if __name__ == "__main__":
-    dests = sys.argv[1:]
-    if not dests:
-        sys.exit(__doc__)
+def latest_shots(count):
     shots = set()
     for tmp in temp_dirs():
         shots.update(glob.glob(os.path.join(tmp, "claude-chrome-screenshots-*", "*.png")))
-    shots = sorted(shots, key=os.path.getmtime)[-len(dests) :]
-    if len(shots) < len(dests):
-        sys.exit(f"нашлось {len(shots)} снимков, нужно {len(dests)}")
-    for src, dst in zip(shots, dests):
+    if len(shots) < count:
+        sys.exit(f"нашлось {len(shots)} снимков, нужно {count}")
+    return sorted(shots, key=os.path.getmtime)[-count:]
+
+
+if __name__ == "__main__":
+    rp_cli.utf8_output()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", help="путь к PNG из браузера")
+    parser.add_argument("dest", nargs="+", help="куда записать снимок")
+    args = parser.parse_args()
+    if args.source and len(args.dest) != 1:
+        parser.error("для --source укажите один путь назначения")
+    shots = [args.source] if args.source else latest_shots(len(args.dest))
+    for src, dst in zip(shots, args.dest):
+        size = png_size(src)
+        if not size:
+            sys.exit(f"{src}: нет заголовка PNG")
         os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
-        shutil.copyfile(src, dst)
-        size = png_size(dst)
-        print(f"{os.path.basename(src)} → {dst} ({'×'.join(map(str, size)) if size else 'не PNG'})")
+        if not os.path.exists(dst) or not os.path.samefile(src, dst):
+            shutil.copyfile(src, dst)
+        print(f"{os.path.basename(src)} → {dst} ({size[0]}×{size[1]})")

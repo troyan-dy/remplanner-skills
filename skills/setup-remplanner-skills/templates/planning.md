@@ -1,7 +1,17 @@
 ## Планировка
 
-Проект квартиры для скилов remplanner-skills. Результат — файлы RemPlanner `.plan`, сгенерированные из JSON;
-`.plan` только генерировать (`python3 tools/remplanner_export.py`), руками не править.
+Проект квартиры для remplanner-skills. Файлы RemPlanner `.plan` генерируй из JSON
+(`python3 tools/remplanner_export.py`). Исправления вноси в генераторы.
+
+### Как работать с набором
+
+- По запросу пользователя запускай скил по имени из установленного набора. Если у агента нет команды
+  для скилов, прочитай и выполни `.agents/skills/<имя>/SKILL.md`. Справочники скила ищи рядом с ним.
+  Команды выполняй из корня квартиры. Подойдёт `python3`, `python` или `py -3` версии 3.9+.
+- Порядок работы — `trace-bti`, `interview-household`, `plan-concepts`, `plan-feedback`.
+  Для подсказки есть `ask-planner`. Предлагай следующий этап пользователю, дождись его выбора.
+- Служебные скилы `check-plan`, `critique-plan`, `remplanner-export`, `remplanner-catalog` и
+  `remplanner-screenshots` применяй по мере надобности. Если нет доступа к браузеру, отдай файлы `.plan`.
 
 ### Файлы
 
@@ -12,8 +22,8 @@
 - `src/concepts_runNN.py` — генератор серии; `concepts/run-NN_<ГГГГ-ММ-ДД>/` — `<name>.json`, `<name>.plan`,
   `README.md` серии. Прошлые серии не правим, блоки из них импортируем.
 - `screenshots/` — снимки RemPlanner всех серий подряд: `run-NN_<name>.png`, `as_is.png`.
-- `tools/` — инструменты набора: обновляет `/setup-remplanner-skills`, руками не править (исключения —
-  `tools/catalog/confirmed.json` и правки `/remplanner-primitive`). Свои находки об интерфейсе RemPlanner —
+- `tools/` обновляет `setup-remplanner-skills`. Здесь меняются только
+  `tools/catalog/confirmed.json` и файлы для `remplanner-primitive`. Свои находки об интерфейсе RemPlanner —
   в `REMPLANNER_NOTES.md` в корне проекта. Формат плана —
   `tools/reference/PLAN_FORMAT.md`, эргономика — `tools/reference/ERGONOMICS.md`.
 

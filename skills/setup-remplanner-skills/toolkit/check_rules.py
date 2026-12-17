@@ -28,6 +28,7 @@ import re
 import sys
 from collections import deque
 
+import rp_cli
 import rp_lib
 from rp_lib import KITCHEN
 
@@ -525,7 +526,7 @@ def main(argv):
             print("  ✗ " + b, file=sys.stderr)
         return 2
     rc = 0
-    for a in args:
+    for a in rp_cli.plan_paths(args):
         errs, info = check(a, cfg, rules)
         print(f"{a}: {'ok' if not errs else 'НЕ ПРОХОДИТ'}")
         for e in errs:
@@ -538,4 +539,5 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    rp_cli.utf8_output()
     sys.exit(main(sys.argv[1:]))

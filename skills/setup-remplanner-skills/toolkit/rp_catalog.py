@@ -27,6 +27,7 @@ import tempfile
 import urllib.parse
 import urllib.request
 
+import rp_cli
 import rp_lib
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
@@ -552,6 +553,7 @@ def show(name):
 
 
 if __name__ == "__main__":
+    rp_cli.utf8_output()
     if len(sys.argv) < 2 or sys.argv[1] not in ("fetch", "build", "find", "show", "confirm", "core"):
         sys.exit(__doc__)
     cmd, args = sys.argv[1], sys.argv[2:]

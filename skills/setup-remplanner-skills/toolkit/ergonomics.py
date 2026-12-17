@@ -23,6 +23,8 @@ tools/reference/ERGONOMICS.md; числа здесь и там одинаков�
 from dataclasses import dataclass
 from typing import Optional
 
+import rp_cli
+
 
 @dataclass(frozen=True)
 class Rule:
@@ -225,4 +227,5 @@ def report(name, v, verbose=False, waivers=False):
 
 
 if __name__ == "__main__":
+    rp_cli.utf8_output()
     print(table())

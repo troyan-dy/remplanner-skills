@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "remplanner-skills",
+  "version": "0.2.0",
+  "description": "Планировка квартиры по БТИ и замерам, опрос жильцов, проверка эргономики и выгрузка в RemPlanner.",
+  "author": {
+    "name": "Dmitriy Troyan",
+    "url": "https://github.com/troyan-dy"
+  },
+  "repository": "https://github.com/troyan-dy/remplanner-skills",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "RemPlanner Skills",
+        "shortDescription": "Планировка квартиры по БТИ",
+        "category": "Productivity",
+        "defaultPrompt": "Помоги определить следующий шаг в планировке моей квартиры."
+      }
+    }
+  }
+}

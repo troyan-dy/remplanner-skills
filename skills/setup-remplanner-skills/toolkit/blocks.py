@@ -8,6 +8,7 @@ import ast
 import glob
 import os
 
+import rp_cli
 import rp_lib
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
@@ -33,6 +34,7 @@ def index(path):
 
 
 if __name__ == "__main__":
+    rp_cli.utf8_output()
     index(os.path.join(TOOLS, "planlib.py"))
     for f in sorted(glob.glob(os.path.join(ROOT, "src", "*.py"))):
         index(f)

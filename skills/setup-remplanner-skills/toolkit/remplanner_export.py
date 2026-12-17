@@ -20,6 +20,7 @@ import math
 import os
 import sys
 
+import rp_cli
 import rp_lib as R
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # корень проекта — родитель tools/
@@ -493,7 +494,8 @@ def kitchen_run(rect, back, modules):
 
 
 if __name__ == "__main__":
-    files = sys.argv[1:] or (
+    rp_cli.utf8_output()
+    files = rp_cli.plan_paths(sys.argv[1:]) or (
         sorted(glob.glob(os.path.join(ROOT, "plan", "*.json")))
         + sorted(glob.glob(os.path.join(ROOT, "concepts", "*", "*.json")))
     )

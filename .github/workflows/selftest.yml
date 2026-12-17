@@ -7,15 +7,22 @@ on:
 
 jobs:
   selftest:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
         python: ["3.9", "3.13"]
+        os: [ubuntu-latest]
+        include:
+          - os: windows-latest
+            python: "3.13"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      # каталог RemPlanner не коммитим: собираем из публичного JS, как у пользователя
-      - run: python skills/setup-remplanner-skills/toolkit/rp_catalog.py fetch
-      - run: python skills/setup-remplanner-skills/toolkit/selftest.py
+      - run: python -m unittest discover -s tests -v
+      # Сначала проверяем автономный проект, затем экспорт с полным каталогом.
+      - if: runner.os == 'Linux'
+        run: |
+          python skills/setup-remplanner-skills/toolkit/rp_catalog.py fetch
+          python skills/setup-remplanner-skills/toolkit/selftest.py
