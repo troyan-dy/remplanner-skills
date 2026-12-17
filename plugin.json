@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "remplanner-skills",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Планировка квартиры по БТИ и замерам, опрос жильцов, проверка эргономики и выгрузка в RemPlanner.",
   "author": {
     "name": "Dmitriy Troyan",

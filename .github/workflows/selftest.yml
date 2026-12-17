@@ -9,9 +9,11 @@ jobs:
   selftest:
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.9", "3.13"]
-        os: [ubuntu-latest]
+        # Для Ubuntu 26.04 в actions/python-versions нет сборок Python 3.9.
+        os: [ubuntu-24.04]
         include:
           - os: windows-latest
             python: "3.13"
